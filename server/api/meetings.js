@@ -8,16 +8,16 @@ const {
   deleteAllFromDatabase,
 } = require("../db");
 
-meetingsRouter.get("/", (req, res, next) => {
+meetingsRouter.get("/", (req, res) => {
   res.send(getAllFromDatabase("meetings"));
 });
 
-meetingsRouter.post("/", (req, res, next) => {
+meetingsRouter.post("/", (req, res) => {
   const receivedMeeting = addToDatabase("meetings", req.body);
   res.status(201).send(receivedMeeting);
 });
 
-meetingsRouter.delete("/", (req, res, next) => {
+meetingsRouter.delete("/", (req, res) => {
   const deleted = deleteAllFromDatabase("meetings");
   if (deleted.length > 0) {
     res.status(204);

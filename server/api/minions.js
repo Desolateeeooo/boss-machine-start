@@ -20,25 +20,25 @@ minionsRouter.param("minionId", (req, res, next, id) => {
   }
 });
 
-minionsRouter.get("/", (req, res, next) => {
+minionsRouter.get("/", (req, res) => {
   res.send(getAllFromDatabase("minions"));
 });
 
-minionsRouter.post("/", (req, res, next) => {
+minionsRouter.post("/", (req, res) => {
   const receivedMinion = addToDatabase("minions", req.body);
   res.status(201).send(receivedMinion);
 });
 
-minionsRouter.get("/:minionId", (req, res, next) => {
+minionsRouter.get("/:minionId", (req, res) => {
   res.send(req.minion);
 });
 
-minionsRouter.put("/:minionId", (req, res, next) => {
+minionsRouter.put("/:minionId", (req, res) => {
   const updatedMinion = updateInstanceInDatabase("minions", req.body);
   res.send(updatedMinion);
 });
 
-minionsRouter.delete("/:minionId", (req, res, next) => {
+minionsRouter.delete("/:minionId", (req, res) => {
   const deleted = deleteFromDatabasebyId("minions", req.params.minionId);
   if (deleted) {
     res.status(204);
