@@ -6,6 +6,7 @@ const {
   getAllFromDatabase,
   addToDatabase,
   deleteAllFromDatabase,
+  createMeeting,
 } = require("../db");
 
 meetingsRouter.get("/", (req, res) => {
@@ -13,16 +14,11 @@ meetingsRouter.get("/", (req, res) => {
 });
 
 meetingsRouter.post("/", (req, res) => {
-  const receivedMeeting = addToDatabase("meetings", req.body);
+  const receivedMeeting = addToDatabase("meetings", createMeeting());
   res.status(201).send(receivedMeeting);
 });
 
 meetingsRouter.delete("/", (req, res) => {
-  const deleted = deleteAllFromDatabase("meetings");
-  if (deleted.length > 0) {
-    res.status(204);
-  } else {
-    res.status(500);
-  }
-  res.send();
+  deleteAllFromDatabase("meetings");
+  res.status(204).send();
 });

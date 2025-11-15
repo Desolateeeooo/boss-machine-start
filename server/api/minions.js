@@ -47,3 +47,45 @@ minionsRouter.delete("/:minionId", (req, res) => {
   }
   res.send();
 });
+
+minionsRouter.param("workId", (req, res, next, id) => {
+  const work = getFromDatabaseById("work", id);
+  if (work) {
+    req.work = work;
+    next();
+  } else {
+    res.status(404).send();
+  }
+});
+
+minionsRouter.get("/:minionId/work", (req, res) => {
+  const work = getAllFromDatabase("work").filter((work) => {
+    return work.minionId === req.params.minionId;
+  });
+  res.send(work);
+});
+
+minionsRouter.post("/:minionId/work", (req, res) => {
+	req.body.minionId = req.params.minionId;
+  const receivedWork = addToDatabase("work", req.body);
+  res.status(201).send(receivedWork);
+});
+
+minionsRouter.put("/:minionId/work/:workId", (req, res) => {
+  if (req.params.minionId !== req.body.minionId) {
+    res.status(400).send();
+  } else {
+    const updatedWork = updateInstanceInDatabase("work", req.body);
+    res.send(updatedWork);
+  }
+});
+
+minionsRouter.delete("/:minionId/work/:workId", (req, res) => {
+  const deleted = deleteFromDatabasebyId("work", req.params.workId);
+  if (deleted) {
+    res.status(204);
+  } else {
+    res.status(500);
+  }
+  res.send();
+});
